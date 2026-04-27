@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Sederhana Tasya</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6fb;
+  display: flex;
+}
+
+/* SIDEBAR CART */
+.cart {
+  width: 260px;
+  background: white;
+  padding: 15px;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.cart h3 {
+  margin-top: 0;
+}
+
+/* MAIN CONTENT */
+.container {
+  flex: 1;
+  padding: 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg,#ff00cc,#3333ff);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* PRODUK GRID */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.price {
+  color: #ff00aa;
+  font-weight: bold;
+}
+
+button {
+  background: #ff00aa;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: #cc0088;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  body {
+    display: block;
+  }
+
+  .cart {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- KERANJANG -->
+<div class="cart">
+  <h3>🛒 Keranjang</h3>
+  <ul id="cart-list"></ul>
+  <p><b>Total: Rp <span id="total">0</span></b></p>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- KONTEN -->
+<div class="container">
+
+<div class="navbar">
+🛍️ E-Commerce Sederhana Tasya 🛍️
+</div>
+
+<div class="products">
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?bag">
+<div class="card-body">
+<h3>Tas Fashion Wanita</h3>
+<p class="price">Rp 150.000</p>
+<button onclick="addCart('Tas Fashion Wanita',150000)">Beli</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?handbag">
+<div class="card-body">
+<h3>Handbag Elegan</h3>
+<p class="price">Rp 200.000</p>
+<button onclick="addCart('Handbag Elegan',200000)">Beli</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?backpack">
+<div class="card-body">
+<h3>Tas Ransel</h3>
+<p class="price">Rp 175.000</p>
+<button onclick="addCart('Tas Ransel',175000)">Beli</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?leather-bag">
+<div class="card-body">
+<h3>Tas Kulit Premium</h3>
+<p class="price">Rp 300.000</p>
+<button onclick="addCart('Tas Kulit Premium',300000)">Beli</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?tote-bag">
+<div class="card-body">
+<h3>Tote Bag Stylish</h3>
+<p class="price">Rp 120.000</p>
+<button onclick="addCart('Tote Bag Stylish',120000)">Beli</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/300x200/?travel-bag">
+<div class="card-body">
+<h3>Tas Travel</h3>
+<p class="price">Rp 250.000</p>
+<button onclick="addCart('Tas Travel',250000)">Beli</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function formatRupiah(angka){
+  return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+function addCart(name, price){
+  cart.push({name, price});
+  total += price;
+  renderCart();
+}
+
+function renderCart(){
+  let list = document.getElementById("cart-list");
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " - Rp " + formatRupiah(item.price);
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = formatRupiah(total);
+}
+
+function checkout(){
+  alert("Checkout berhasil!\nTotal: Rp " + formatRupiah(total));
+}
+</script>
+
+</body>
+</html>
